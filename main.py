@@ -5,8 +5,14 @@ import os
 LINE = "Dots gone, nails still wet: I typed 'no worries!!' with one knuckle, like a calm person."
 
 
+def validate(line: str) -> None:
+    # Kit gate: exactly one non-empty line of 1-140 characters.
+    assert 1 <= len(line) <= 140
+    assert line.strip() == line and "\n" not in line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 140
+    validate(LINE)
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
